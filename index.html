@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Streak — Alışkanlık Takibi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="landing-wrap">
+
+    <div class="logo-row">
+      <span class="logo-icon">◆</span>
+      <span class="logo-text">STREAK</span>
+    </div>
+
+    <div class="hero">
+      <div class="badge">365 Günlük Takip Sistemi</div>
+      <h1>Her gün bir adım.<br><span class="accent">Alışkanlık</span> bir hayat.</h1>
+      <p class="hero-sub">Hedefini belirle, her günü işaretle. 10 gün üst üste tamamla — ilk serine ulaş. Veri kaybolmaz, motivasyon bitmez.</p>
+    </div>
+
+    <div class="form-card" id="formCard">
+      <p class="form-title">Hangi alışkanlığı takip edeceksin?</p>
+
+      <div class="presets">
+        <button class="preset-btn" onclick="selectPreset(this, '🏃 Spor')">🏃 Spor</button>
+        <button class="preset-btn" onclick="selectPreset(this, '📚 Kitap')">📚 Kitap</button>
+        <button class="preset-btn" onclick="selectPreset(this, '💧 Su İç')">💧 Su İç</button>
+        <button class="preset-btn" onclick="selectPreset(this, '🧘 Meditasyon')">🧘 Meditasyon</button>
+        <button class="preset-btn" onclick="selectPreset(this, '🚶 Yürüyüş')">🚶 Yürüyüş</button>
+        <button class="preset-btn" onclick="selectPreset(this, '✍️ Yazı Yaz')">✍️ Yazı Yaz</button>
+      </div>
+
+      <div class="input-wrap">
+        <input type="text" id="habitInput" placeholder="ya da kendin yaz..." maxlength="32" autocomplete="off" />
+        <span class="input-len" id="inputLen">0/32</span>
+      </div>
+
+      <button class="start-btn" id="startBtn" onclick="startHabit()">
+        <span>Takibe Başla</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <span class="feat-icon">🔥</span>
+        <span class="feat-text">10 günlük seri sistemi</span>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">💾</span>
+        <span class="feat-text">Veri telefonda kalır</span>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">📊</span>
+        <span class="feat-text">Anlık istatistikler</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const input = document.getElementById("habitInput");
+    const lenEl = document.getElementById("inputLen");
+
+    input.addEventListener("input", () => {
+      lenEl.textContent = input.value.length + "/32";
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startHabit();
+    });
+
+    function selectPreset(btn, val) {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      input.value = val;
+      lenEl.textContent = val.length + "/32";
+    }
+
+    function startHabit() {
+      const val = input.value.trim();
+      if (!val) {
+        input.classList.add("shake");
+        setTimeout(() => input.classList.remove("shake"), 500);
+        input.placeholder = "önce bir alışkanlık yaz!";
+        return;
+      }
+      localStorage.setItem("habit_name", val);
+      window.location.href = "tracker.html";
+    }
+
+    if (localStorage.getItem("habit_name") && localStorage.getItem("habit365_data")) {
+      const goBack = new URLSearchParams(location.search).get("back");
+      if (!goBack) window.location.href = "tracker.html";
+    }
+  </script>
+
+</body>
+</html>

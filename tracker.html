@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Streak — Takip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+
+  <!-- BİLGİ MODALI -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeInfo()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeInfo()">✕</button>
+      <h2 class="modal-title">Nasıl Kullanılır?</h2>
+
+      <div class="info-block">
+        <span class="info-icon">👆</span>
+        <div>
+          <strong>Tıklama Sistemi</strong>
+          <p>Kutuya bir kez tıkla → yeşil (yapıldı). Tekrar tıkla → kırmızı (yapılmadı). Bir kez daha → gri (boş).</p>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <span class="info-icon">🔥</span>
+        <div>
+          <strong>Seri Sistemi</strong>
+          <p>10 gün üst üste "yapıldı" işaretlersen ilk serini kazanırsın. Bir gün atlayınca seri sıfırlanır. Serileri biriktirerek motivasyonunu canlı tut!</p>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <span class="info-icon">🏆</span>
+        <div>
+          <strong>Seri Rozetleri</strong>
+          <p>
+            🌱 10+ gün — Başlangıç<br>
+            🔥 30+ gün — Kararlı<br>
+            ⚡ 60+ gün — Güçlü<br>
+            💎 100+ gün — Efsane<br>
+            🚀 180+ gün — Unstoppable
+          </p>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <span class="info-icon">💾</span>
+        <div>
+          <strong>Veriler Kaybolmaz</strong>
+          <p>Tüm veriler telefonunun/tarayıcının hafızasına (LocalStorage) kaydedilir. Sayfayı kapatan da, telefonu kapatan da veriyi kaybetmez.</p>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <span class="info-icon">📱</span>
+        <div>
+          <strong>Telefona Yükleme</strong>
+          <p>Safari'de "Ana Ekrana Ekle", Chrome'da "Uygulamayı Yükle" veya "Ana Ekrana Ekle" seçeneğiyle telefonda uygulama gibi açılır.</p>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <span class="info-icon">🔵</span>
+        <div>
+          <strong>Mavi Halka</strong>
+          <p>Bugünün gününü gösterir. Sadece bugünü veya önceki günleri işaretleyebilirsin.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="header">
+      <a class="back-btn" href="index.html?back=1">← Değiştir</a>
+      <div class="habit-name-wrap">
+        <span class="habit-label">Takip ediyorsun:</span>
+        <span class="habit-name" id="habitName">—</span>
+      </div>
+      <button class="info-btn" onclick="openInfo()" title="Bilgi">?</button>
+    </div>
+
+    <div class="streak-hero" id="streakHero">
+      <div class="streak-badge" id="streakBadge">🌱</div>
+      <div class="streak-num" id="streakNum">0</div>
+      <div class="streak-label">günlük seri</div>
+      <div class="streak-msg" id="streakMsg">İlk seriye 10 gün kaldı!</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">0 / 10</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-label">Yapıldı</span>
+        <span class="stat-value done-val" id="countDone">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Yapılmadı</span>
+        <span class="stat-value missed-val" id="countMissed">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Boş</span>
+        <span class="stat-value" id="countEmpty">365</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">En Uzun Seri</span>
+        <span class="stat-value best-val" id="bestStreak">0</span>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="legend-item"><span class="dot done-dot"></span>Yapıldı</span>
+      <span class="legend-item"><span class="dot missed-dot"></span>Yapılmadı</span>
+      <span class="legend-item"><span class="dot empty-dot"></span>Boş</span>
+      <span class="legend-item"><span class="dot today-dot"></span>Bugün</span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <button class="reset-btn" id="resetBtn">Verileri Sıfırla</button>
+
+  </div>
+
+  <script src="tracker.js"></script>
+</body>
+</html>
